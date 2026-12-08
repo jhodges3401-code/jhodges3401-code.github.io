@@ -2,7 +2,38 @@
 <!-- Google tag (gtag.js) -->
 <!-- GA4 loads only after consent: /assets/consent.js -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){var t=arguments[0];if(t==='event'&&!window.__omConsent)return;dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});gtag('js',new Date());gtag('config','G-F3QH6E9QR7');
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="gumroad.com"]'):null;if(!a)return;var m=a.href.match(/\/l\/([^\/?#]+)/),s=m?m[1]:'';var N={"answerloft":"Answerloft","bcmhvk":"Okayline","bjkyj":"Thumbtally","ekunvc":"Proposeroo Team","ijsmuq":"PeelPixel Pro","kzjcwp":"Proposeroo Pro","lyrgdx":"Rate Calculator Spreadsheet","pckinc":"Rate-Raise Email Rewrite","kudoshelf":"Kudoshelf","proposeroo-desk":"Proposeroo Desk","proposeroo-desk-team":"Proposeroo Desk Team","ctitql":"Freelance Rate Pack","jtocar":"Client OS","vwxgu":"Prompt Pack","oellyq":"Budget Template","bffum":"Rate Mini (free)","mceana":"Freelancer Toolkit Bundle","nqpwfg":"Raise Emails (free)"};gtag('event','buy_click',{product_name:a.getAttribute('data-product')||N[s]||s||'gumroad',product_slug:s,link_url:a.href,link_text:(a.textContent||'').trim().slice(0,80),transport_type:'beacon'});if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'click-'+(s||a.hostname||'outbound'),title:a.getAttribute('data-product')||N[s]||s||'gumroad',event:true});},true);</script>
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="gumroad.com"]'):null;if(!a)return;var m=a.href.match(/\/l\/([^\/?#]+)/),s=m?m[1]:'';var N={"answerloft":"Answerloft","bcmhvk":"Okayline","bjkyj":"Thumbtally","ekunvc":"Proposeroo Team","ijsmuq":"PeelPixel Pro","kzjcwp":"Proposeroo Pro","lyrgdx":"Rate Calculator Spreadsheet","pckinc":"Rate-Raise Email Rewrite","kudoshelf":"Kudoshelf","proposeroo-desk":"Proposeroo Desk","proposeroo-desk-team":"Proposeroo Desk Team","ctitql":"Freelance Rate Pack","jtocar":"Client OS","vwxgu":"Prompt Pack","oellyq":"Budget Template","bffum":"Rate Mini (free)","mceana":"Freelancer Toolkit Bundle","nqpwfg":"Raise Emails (free)"};gtag('event','buy_click',{product_name:a.getAttribute('data-product')||N[s]||s||'gumroad',product_slug:s,link_url:a.href,link_text:(a.textContent||'').trim().slice(0,80),transport_type:'beacon'});if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'click-'+(s||a.hostname||'outbound'),title:a.getAttribute('data-product')||N[s]||s||'gumroad',event:true});},true);
+(function(){
+/* Vendor outbound clicks (out-host) and same-site downloads (dl-file). Do not fold this into the Gumroad click- listener above. */
+function omClickPath(href, pageHref){
+var page,u;
+try{page=new URL(pageHref);u=new URL(href,pageHref);}catch(err){return null;}
+if(u.protocol!=='http:'&&u.protocol!=='https:')return null;
+var host=(u.hostname||'').toLowerCase();
+var here=(page.hostname||'').toLowerCase();
+function bare(h){return h.replace(/^www\./,'');}
+var b=bare(host),hb=bare(here);
+var own=b==='orvianmarketplace.com'||b==='jhodges3401-code.github.io';
+var ownHere=hb==='orvianmarketplace.com'||hb==='jhodges3401-code.github.io';
+if(host&&(host===here||b===hb||(own&&ownHere))){
+var seg=u.pathname.split('/').pop()||'',file=seg;
+try{file=decodeURIComponent(seg);}catch(err){}
+if(/\.(xlsx|csv|pdf)$/i.test(file))return 'dl-'+file;
+return null;
+}
+if(!host||/(^|\.)gumroad\.com$|(^|\.)etsy\.com$|(^|\.)goatcounter\.com$|(^|\.)zgo\.at$/.test(host))return null;
+if(/(^|\.)gov$|(^|\.)gov\.[a-z][a-z]$|\.us$|legis|law\.|(^|\.)codes\.|cornell|justia|admincode|flrules|revisor|pacodeandbulletin|(^|\.)nfpa\.org$|(^|\.)nfpanorm\.com$/.test(b))return null;
+if(/(^|\.)up\.codes$|(^|\.)oisc\.purdue\.edu$|(^|\.)clemson\.edu$|(^|\.)npic\.orst\.edu$/.test(b))return null;
+return 'out-'+b;
+}
+document.addEventListener('click',function(e){
+var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+if(!a||!a.href||!window.goatcounter||!window.goatcounter.count)return;
+var p=omClickPath(a.href,location.href);
+if(p)window.goatcounter.count({path:p,title:(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)||p,event:true});
+},true);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How to Start a Hood Cleaning Business: Licenses and Costs</title><meta name="description" content="No national license: check state and city rules, get certified (IKECA exams $325 to $1,020), insure, plan wastewater and price jobs. Sourced costs and a free checklist."><link rel="canonical" href="https://orvianmarketplace.com/software-guides/how-to-start-a-hood-cleaning-business.html"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Orvian Market"><meta property="og:url" content="https://orvianmarketplace.com/software-guides/how-to-start-a-hood-cleaning-business.html"><meta property="og:title" content="How to Start a Hood Cleaning Business: Licenses and Costs"><meta property="og:description" content="No national license: check state and city rules, get certified (IKECA exams $325 to $1,020), insure, plan wastewater and price jobs. Sourced costs and a free checklist.">
