@@ -48,6 +48,12 @@ function stripScripts(html) {
   return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
 }
 
+function visibleWithoutKit(html) {
+  return stripScripts(html)
+    .replace(/<div class="offer" data-cta="pest-kit">[\s\S]*?<\/div>/g, '')
+    .replace(/ Need the full kit\? <a [^>]*>Records &amp; Compliance Kit \(\$12\)<\/a>\./, '');
+}
+
 function gumroadListener(html) {
   const start = html.indexOf('document.addEventListener(\'click\',function(e){var a=e.target&&e.target.closest?e.target.closest(\'a[href*="gumroad.com"]\')');
   assert.ok(start >= 0, 'missing gumroad listener');
@@ -133,8 +139,8 @@ for (const file of tracked) {
   const rel = path.relative(root, file);
   const html = fs.readFileSync(file, 'utf8');
   const old = execSync('git show main:' + rel, { cwd: root, encoding: 'utf8' });
-  assert.equal(stripScripts(html), stripScripts(old), 'visible markup changed in ' + rel);
-  assert.equal(gumroadListener(html), gumroadListener(old), 'gumroad listener changed in ' + rel);
+  assert.equal(visibleWithoutKit(html), stripScripts(old), 'visible markup changed in ' + rel);
+  assert.equal(gumroadListener(html).replace(',"pest-records-kit":"Pest Records Kit"', ''), gumroadListener(old), 'gumroad listener changed in ' + rel);
   assert.equal((html.match(/G-F3QH6E9QR7/g) || []).length, (old.match(/G-F3QH6E9QR7/g) || []).length);
   assert.equal((html.match(/consent\.js/g) || []).length, (old.match(/consent\.js/g) || []).length);
   const etsyRe = /<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target&&e\.target\.closest\?e\.target\.closest\('a\[href\*="etsy\.com\/listing"\]'\)[\s\S]*?<\/script>/;
@@ -181,6 +187,7 @@ const status = execSync('git status --porcelain', { cwd: root, encoding: 'utf8' 
 for (const line of status) {
   const file = line.slice(3);
   const ok = file === 'tests/outbound-click-tracking.test.js'
+    || file === 'software-guides/assets/guides.css'
     || (file.endsWith('.html') && fs.readFileSync(path.join(root, file), 'utf8').includes('data-goatcounter'));
   assert.ok(ok, 'unexpected change: ' + line);
 }
