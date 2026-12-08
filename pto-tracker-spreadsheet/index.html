@@ -4,7 +4,38 @@
 <meta charset="utf-8">
 <!-- GA4 loads only after consent: /assets/consent.js -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){var t=arguments[0];if(t==='event'&&!window.__omConsent)return;dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});gtag('js',new Date());gtag('config','G-F3QH6E9QR7');
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="gumroad.com"]'):null;if(!a)return;var m=a.href.match(/\/l\/([^\/?#]+)/),s=m?m[1]:'';var N={"answerloft":"Answerloft","bcmhvk":"Okayline","bjkyj":"Thumbtally","ekunvc":"Proposeroo Team","ijsmuq":"PeelPixel Pro","kzjcwp":"Proposeroo Pro","lyrgdx":"Rate Calculator Spreadsheet","pckinc":"Rate-Raise Email Rewrite","kudoshelf":"Kudoshelf","proposeroo-desk":"Proposeroo Desk","proposeroo-desk-team":"Proposeroo Desk Team","ctitql":"Freelance Rate Pack","jtocar":"Client OS","vwxgu":"Prompt Pack","oellyq":"Budget Template","bffum":"Rate Mini (free)","mceana":"Freelancer Toolkit Bundle","nqpwfg":"Raise Emails (free)","junk-removal-calculator":"Junk Removal Pricing Calculator","snow-removal-calculator":"Snow Removal Pricing Calculator","food-truck-menu-costing":"Food Truck Menu Cost Calculator"};gtag('event','buy_click',{product_name:a.getAttribute('data-product')||N[s]||s||'gumroad',product_slug:s,link_url:a.href,link_text:(a.textContent||'').trim().slice(0,80),transport_type:'beacon'});if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'click-'+(s||a.hostname||'outbound'),title:a.getAttribute('data-product')||N[s]||s||'gumroad',event:true});},true);</script>
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="gumroad.com"]'):null;if(!a)return;var m=a.href.match(/\/l\/([^\/?#]+)/),s=m?m[1]:'';var N={"answerloft":"Answerloft","bcmhvk":"Okayline","bjkyj":"Thumbtally","ekunvc":"Proposeroo Team","ijsmuq":"PeelPixel Pro","kzjcwp":"Proposeroo Pro","lyrgdx":"Rate Calculator Spreadsheet","pckinc":"Rate-Raise Email Rewrite","kudoshelf":"Kudoshelf","proposeroo-desk":"Proposeroo Desk","proposeroo-desk-team":"Proposeroo Desk Team","ctitql":"Freelance Rate Pack","jtocar":"Client OS","vwxgu":"Prompt Pack","oellyq":"Budget Template","bffum":"Rate Mini (free)","mceana":"Freelancer Toolkit Bundle","nqpwfg":"Raise Emails (free)","junk-removal-calculator":"Junk Removal Pricing Calculator","snow-removal-calculator":"Snow Removal Pricing Calculator","food-truck-menu-costing":"Food Truck Menu Cost Calculator"};gtag('event','buy_click',{product_name:a.getAttribute('data-product')||N[s]||s||'gumroad',product_slug:s,link_url:a.href,link_text:(a.textContent||'').trim().slice(0,80),transport_type:'beacon'});if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'click-'+(s||a.hostname||'outbound'),title:a.getAttribute('data-product')||N[s]||s||'gumroad',event:true});},true);
+(function(){
+/* Vendor outbound clicks (out-host) and same-site downloads (dl-file). Do not fold this into the Gumroad click- listener above. */
+function omClickPath(href, pageHref){
+var page,u;
+try{page=new URL(pageHref);u=new URL(href,pageHref);}catch(err){return null;}
+if(u.protocol!=='http:'&&u.protocol!=='https:')return null;
+var host=(u.hostname||'').toLowerCase();
+var here=(page.hostname||'').toLowerCase();
+function bare(h){return h.replace(/^www\./,'');}
+var b=bare(host),hb=bare(here);
+var own=b==='orvianmarketplace.com'||b==='jhodges3401-code.github.io';
+var ownHere=hb==='orvianmarketplace.com'||hb==='jhodges3401-code.github.io';
+if(host&&(host===here||b===hb||(own&&ownHere))){
+var seg=u.pathname.split('/').pop()||'',file=seg;
+try{file=decodeURIComponent(seg);}catch(err){}
+if(/\.(xlsx|csv|pdf)$/i.test(file))return 'dl-'+file;
+return null;
+}
+if(!host||/(^|\.)gumroad\.com$|(^|\.)etsy\.com$|(^|\.)goatcounter\.com$|(^|\.)zgo\.at$/.test(host))return null;
+if(/(^|\.)gov$|(^|\.)gov\.[a-z][a-z]$|\.us$|legis|law\.|(^|\.)codes\.|cornell|justia|admincode|flrules|revisor|pacodeandbulletin|(^|\.)nfpa\.org$|(^|\.)nfpanorm\.com$/.test(b))return null;
+if(/(^|\.)up\.codes$|(^|\.)oisc\.purdue\.edu$|(^|\.)clemson\.edu$|(^|\.)npic\.orst\.edu$/.test(b))return null;
+return 'out-'+b;
+}
+document.addEventListener('click',function(e){
+var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+if(!a||!a.href||!window.goatcounter||!window.goatcounter.count)return;
+var p=omClickPath(a.href,location.href);
+if(p)window.goatcounter.count({path:p,title:(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)||p,event:true});
+},true);
+})();
+</script>
 <script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="etsy.com/listing"]'):null;if(!a||typeof gtag!=='function')return;gtag('event','buy_click',{product_name:'PTO Tracker 2027',product_slug:'etsy-4601406498',link_url:a.href,link_text:(a.textContent||'').trim().slice(0,80),transport_type:'beacon'});if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'click-etsy-4601406498',title:'PTO Tracker 2027',event:true});},true);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PTO Tracker Spreadsheet 2027 (Excel, Google Sheets)</title>
